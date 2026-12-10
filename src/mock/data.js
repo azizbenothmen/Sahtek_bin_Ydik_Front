@@ -9,8 +9,8 @@ export const patients = [
   {
     id: 'P-0001',
     nom: 'Ben Salah',
-    prenom: 'Ahmed',
-    age: 68,
+    prenom: 'Amira',
+    age: 67,
     service: 'Cardiologie',
     pathologie: 'Insuffisance cardiaque',
     niveauRisque: 'HIGH',
@@ -31,28 +31,11 @@ export const patients = [
   {
     id: 'P-0002',
     nom: 'Trabelsi',
-    prenom: 'Amira',
+    prenom: 'Karim',
     age: 54,
-    service: 'Cardiologie',
-    pathologie: 'Hypertension artérielle',
-    niveauRisque: 'MEDIUM',
-    constantes: [
-      { frequenceCardiaque: 78, spo2: 97, temperature: 36.7, date: iso(-10, 'min') },
-      { frequenceCardiaque: 82, spo2: 96, temperature: 36.8, date: iso(-40, 'min') },
-    ],
-    alertes: [],
-    traitements: [
-      { medicament: 'Amlodipine', posologie: '10 mg — 1 comprimé matin', dateDebut: iso(-200, 'day') },
-    ],
-  },
-  {
-    id: 'P-0003',
-    nom: 'Gharbi',
-    prenom: 'Khaled',
-    age: 73,
     service: 'Pneumologie',
     pathologie: 'BPCO',
-    niveauRisque: 'HIGH',
+    niveauRisque: 'MEDIUM',
     constantes: [
       { frequenceCardiaque: 104, spo2: 88, temperature: 38.1, date: iso(-5, 'min') },
       { frequenceCardiaque: 98, spo2: 90, temperature: 37.9, date: iso(-25, 'min') },
@@ -65,19 +48,36 @@ export const patients = [
     ],
   },
   {
-    id: 'P-0004',
-    nom: 'Mansouri',
-    prenom: 'Leila',
-    age: 41,
-    service: 'Endocrinologie',
-    pathologie: 'Diabète type 2',
+    id: 'P-0003',
+    nom: 'Gharbi',
+    prenom: 'Nesrine',
+    age: 42,
+    service: 'Cardiologie',
+    pathologie: 'HTA essentielle',
     niveauRisque: 'LOW',
     constantes: [
-      { frequenceCardiaque: 71, spo2: 98, temperature: 36.6, date: iso(-15, 'min') },
+      { frequenceCardiaque: 78, spo2: 97, temperature: 36.7, date: iso(-10, 'min') },
+      { frequenceCardiaque: 82, spo2: 96, temperature: 36.8, date: iso(-40, 'min') },
     ],
     alertes: [],
     traitements: [
-      { medicament: 'Metformine', posologie: '850 mg — 2 comprimés par jour', dateDebut: iso(-400, 'day') },
+      { medicament: 'Amlodipine', posologie: '10 mg — 1 comprimé matin', dateDebut: iso(-200, 'day') },
+    ],
+  },
+  {
+    id: 'P-0004',
+    nom: 'Mansour',
+    prenom: 'Youssef',
+    age: 71,
+    service: 'Neurologie',
+    pathologie: 'Épilepsie',
+    niveauRisque: 'MEDIUM',
+    constantes: [
+      { frequenceCardiaque: 84, spo2: 95, temperature: 36.9, date: iso(-15, 'min') },
+    ],
+    alertes: [],
+    traitements: [
+      { medicament: 'Lévétiracétam', posologie: '500 mg — 2 comprimés par jour', dateDebut: iso(-150, 'day') },
     ],
   },
 ]
@@ -94,7 +94,7 @@ export const ficheIntervention = {
 }
 
 // ---- Portail REST ----
-// NB : côté REST, idPatient suit le format 8 chiffres (ex. "10000001") des DTOs Java
+// NB : idPatient au format commun P-XXXX, identique dans les 4 services (REST, SOAP, GraphQL, gRPC)
 
 export const praticiens = [
   { id: 'DR-001', nom: 'Ben Ali', prenom: 'Sami', specialite: 'Cardiologie' },
@@ -112,13 +112,13 @@ export const creneaux = [
 ]
 
 export const rendezVous = [
-  { id: 1, idPatient: '10000001', idCreneau: 44, idPraticien: 'DR-001', debut: iso(2, 'day', 11, 0), fin: iso(2, 'day', 11, 30), motif: 'Contrôle mensuel', statut: 'CONFIRME', urgent: false },
+  { id: 1, idPatient: 'P-0001', idCreneau: 44, idPraticien: 'DR-001', debut: iso(2, 'day', 11, 0), fin: iso(2, 'day', 11, 30), motif: 'Contrôle mensuel', statut: 'CONFIRME', urgent: false },
 ]
 
 export const prescriptions = [
   {
     id: 1,
-    idPatient: '10000001',
+    idPatient: 'P-0001',
     idPraticien: 'DR-001',
     datePrescription: iso(-30, 'day').slice(0, 10),
     medicaments: [
@@ -129,12 +129,12 @@ export const prescriptions = [
 ]
 
 export const profilPatient = {
-  idPatient: '10000001',
+  idPatient: 'P-0001',
   nom: 'Ben Salah',
-  prenom: 'Ahmed',
-  dateNaissance: '1958-03-12',
+  prenom: 'Amira',
+  dateNaissance: '1959-03-12',
   telephone: '+21620123456',
-  email: 'ahmed.bensalah@example.tn',
+  email: 'amira.bensalah@example.tn',
   adresse: '12 rue de la Liberté, Tunis',
 }
 

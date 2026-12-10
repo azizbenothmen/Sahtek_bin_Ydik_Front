@@ -92,7 +92,7 @@ onUnmounted(() => desabonner?.())
             <option value="">Tous les services</option>
             <option>Cardiologie</option>
             <option>Pneumologie</option>
-            <option>Endocrinologie</option>
+            <option>Neurologie</option>
           </select>
           <select v-model="filtreRisque" @change="chargerListe">
             <option value="">Tous risques</option>

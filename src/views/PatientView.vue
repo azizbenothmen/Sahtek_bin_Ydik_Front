@@ -6,7 +6,7 @@ import {
   annulerRendezVous, fetchPrescriptions, fetchProfil, majProfil,
 } from '../api/rest.js'
 
-const ID_PATIENT = '10000001' // patient connecté (pas d'authentification dans ce projet)
+const ID_PATIENT = 'P-0001' // patient connecté (pas d'authentification dans ce projet)
 
 const praticiens = ref([])
 const rdv = ref([])
