@@ -1,8 +1,8 @@
 <script setup>
-// Vue Admin — consomme l'orchestrateur : état des services + historique des alertes.
-// Dépend du contrat /interventions de l'orchestrateur (proposé dans api/orchestrateur.js).
+// Vue Admin — consomme l'orchestrateur : état des services (health checks via la
+// Gateway) + historique des incidents (GET /orchestrator/api/v1/incidents).
 import { onMounted, ref } from 'vue'
-import { fetchEtatServices, getHistoriqueAlertes } from '../api/orchestrateur.js'
+import { fetchEtatServices, fetchHistoriqueIncidents } from '../api/orchestrateur.js'
 
 const services = ref([])
 const alertes = ref([])
@@ -11,7 +11,20 @@ const formaterDate = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle:
 
 onMounted(async () => {
   services.value = await fetchEtatServices()
-  alertes.value = getHistoriqueAlertes()
+  // Historique réel des incidents traités par l'orchestrateur (les plus récents d'abord)
+  try {
+    const incidents = await fetchHistoriqueIncidents()
+    alertes.value = incidents.map((i) => ({
+      id: i.alertId ?? i.incidentId,
+      gravite: i.severity,
+      type: i.alertType,
+      patientId: i.patientId,
+      message: i.consolidatedSummary ?? i.failureReason ?? '',
+      date: i.detectedAt,
+    }))
+  } catch {
+    alertes.value = []
+  }
 })
 </script>
 

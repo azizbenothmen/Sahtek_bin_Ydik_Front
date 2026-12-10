@@ -45,9 +45,15 @@ async function onAlerte(alerte) {
   chargementFiche.value = false
 }
 
-function declencherDemo() {
+// Déclenche le VRAI workflow via l'orchestrateur : l'incident revient par SSE
+// (incident-report), on affiche alors la fiche consolidée côté GraphQL.
+async function declencherDemo() {
   fiche.value = null
-  simulerAlerteCritique('P-0001')
+  await simulerAlerteCritique('P-0001', {
+    alertId: 'A-1003',
+    alertType: 'TACHYCARDIE',
+    message: 'Fréquence cardiaque critique — démo frontend',
+  })
 }
 
 onMounted(async () => {

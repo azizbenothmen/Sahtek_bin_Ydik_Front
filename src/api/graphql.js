@@ -1,11 +1,12 @@
 // Requêtes GraphQL du dashboard médecin (graphql-dashboard via la Gateway).
-// Les requêtes ci-dessous sont écrites contre le VRAI schéma (schema.graphqls) :
-// elles seront valides telles quelles au raccordement. Seul le corps mocké change.
+// Requêtes validées contre le VRAI schéma (schema.graphqls) — raccordées.
+// La fiche consolidée est alimentée par l'orchestrateur (couverture SOAP + RDV REST)
+// via OrchestratorClient côté graphql-dashboard ; repli si l'orchestrateur ne répond pas.
 
-import { graphqlRequest, delai } from './client.js'
-import { patients, ficheIntervention } from '../mock/data.js'
+import { graphqlRequest } from './client.js'
 
-const USE_MOCK = true
+// Passer à true pour retomber sur les données en mémoire (../mock/data.js)
+const USE_MOCK = false
 
 const REQUETE_PATIENT = `
   query Patient($id: String!) {
@@ -41,13 +42,13 @@ const REQUETE_FICHE = `
 
 export async function fetchPatient(id) {
   if (!USE_MOCK) return (await graphqlRequest(REQUETE_PATIENT, { id })).patient
-  await delai(300)
+  const { patients } = await import('../mock/data.js')
   return patients.find((p) => p.id === id) ?? null
 }
 
 export async function fetchPatients(filtre = {}) {
-  if (!USE_MOCK) return graphqlRequest(REQUETE_PATIENTS, { filter: filtre }).patients
-  await delai(300)
+  if (!USE_MOCK) return (await graphqlRequest(REQUETE_PATIENTS, { filter: filtre })).patients
+  const { patients } = await import('../mock/data.js')
   return patients.filter(
     (p) =>
       (!filtre.service || p.service === filtre.service) &&
@@ -57,7 +58,6 @@ export async function fetchPatients(filtre = {}) {
 
 export async function fetchFicheIntervention(alerteId) {
   if (!USE_MOCK) return (await graphqlRequest(REQUETE_FICHE, { alerteId })).ficheIntervention
-  // Mock : simule le temps que l'orchestrateur fasse le tour SOAP → REST → GraphQL
-  await delai(2500)
+  const { ficheIntervention } = await import('../mock/data.js')
   return { ...ficheIntervention, alerte: { ...ficheIntervention.alerte, id: alerteId } }
 }

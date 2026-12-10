@@ -36,6 +36,17 @@ export async function httpDelete(path) {
   return reponse.json()
 }
 
+// PATCH — mise à jour partielle (ex: profil patient côté REST)
+export async function httpPatch(path, body) {
+  const reponse = await fetch(BASE_URL + path, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!reponse.ok) throw new Error(`PATCH ${path} → ${reponse.status}`)
+  return reponse.json()
+}
+
 // Une requête GraphQL = un POST avec la requête et ses variables dans le corps
 export async function graphqlRequest(query, variables = {}) {
   const reponse = await fetch(BASE_URL + '/graphql', {
