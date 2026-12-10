@@ -2,7 +2,7 @@
 // Tant que les services ne sont pas reliés, les modules api/*.js travaillent sur des mocks.
 // Le jour J : désactiver les mocks dans chaque module — ces helpers deviennent actifs.
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8081'
 
 export async function httpGet(path) {
   const reponse = await fetch(BASE_URL + path)

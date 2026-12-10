@@ -7,7 +7,7 @@
 
 import { httpPost } from './client.js'
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8081'
 
 // Passer à true pour retomber sur le pub/sub en mémoire (démo sans backend)
 const USE_MOCK = false
