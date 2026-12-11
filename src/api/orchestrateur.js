@@ -30,7 +30,7 @@ export async function fetchEtatServices() {
     const debut = performance.now()
     let statut = 'DOWN'
     try {
-      const reponse = await fetch((import.meta.env.VITE_API_URL ?? 'http://localhost:8080') + s.chemin)
+      const reponse = await fetch((import.meta.env.VITE_API_URL ?? 'http://localhost:8081') + s.chemin)
       statut = reponse.ok ? 'UP' : 'DOWN'
     } catch {
       statut = 'DOWN'
